@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Braze CDC Template Generator</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <header>
+            <h1>Braze CDC Template Generator</h1>
+            <p>Customize your countdown campaign template effortlessly.</p>
+        </header>
+
+        <main>
+            <div class="panel input-panel form-panel">
+                <div class="panel-header">
+                    <h2>1. Campaign Details</h2>
+                </div>
+                
+                <div class="form-group">
+                    <label for="top-image-url">Countdown Clock Image URL</label>
+                    <input type="text" id="top-image-url" value="https://braze-images.com/appboy/communication/assets/image_assets/images/69b1ecd275db590063ea4c2a/original.png?1773268178">
+                </div>
+
+                <div class="form-group">
+                    <label for="main-image-url">Main Background Image URL</label>
+                    <input type="text" id="main-image-url" value="https://braze-images.com/appboy/communication/assets/image_assets/images/69b1eabb0b5ef300637df068/original.png?1773267642">
+                </div>
+                
+                <div class="form-group row">
+                    <div class="col">
+                        <label for="bg-color">Fallback Background Color</label>
+                        <input type="text" id="bg-color" value="#ffffff" placeholder="#ffffff">
+                    </div>
+                </div>
+
+                <div class="form-group row">
+                    <div class="col" style="display: flex; align-items: center;">
+                        <input type="checkbox" id="enable-countdown" checked style="width: auto; margin-right: 10px; margin-top: 0;">
+                        <label for="enable-countdown" style="margin-bottom: 0;">Enable Countdown Clock</label>
+                    </div>
+                </div>
+
+                <div class="form-group row">
+                    <div class="col">
+                        <label for="countdown-color">Countdown Text Color</label>
+                        <input type="text" id="countdown-color" value="#05274C" placeholder="#05274C">
+                    </div>
+                    <div class="col">
+                        <label for="countdown-date">Countdown Date & Time String</label>
+                        <input type="text" id="countdown-date" value="March 19, 2026 23:59:59 PDT" placeholder="e.g. March 19, 2026 23:59:59 PDT">
+                    </div>
+                </div>
+
+                <div class="form-group row">
+                    <div class="col">
+                        <label for="btn1-text">Shop Button Text</label>
+                        <input type="text" id="btn1-text" value="SHOP NOW">
+                    </div>
+                    <div class="col">
+                        <label for="btn1-url">Shop URL (ctaUrl)</label>
+                        <input type="text" id="btn1-url" list="common-cta-urls" value="oldnavy://products/search?cat=3039764">
+                        <datalist id="common-cta-urls">
+                            <option value="oldnavy://wallet/cards/apply-now?site-code=ONIAMA">Apply Now Card</option>
+                            <option value="oldnavy://products/search?cat=3039764">Default Category Search</option>
+                            <option value="oldnavy://home">Homepage</option>
+                            <option value="oldnavy://products/category?cat=117482">Women's Category</option>
+                            <option value="oldnavy://products/category?cat=5151">Men's Category</option>
+                            <option value="oldnavy://products/category?cat=26073">Girls Category</option>
+                            <option value="oldnavy://products/category?cat=5969">Boys Category</option>
+                            <option value="oldnavy://products/category?cat=5402">Toddler Category</option>
+                            <option value="oldnavy://products/category?cat=51651">Baby Category</option>
+                        </datalist>
+                    </div>
+                </div>
+
+                <div class="form-group row">
+                    <div class="col">
+                        <label for="btn2-text">Details Button Text</label>
+                        <input type="text" id="btn2-text" value="*DETAILS">
+                    </div>
+                    <div class="col">
+                        <label for="btn2-url">Details URL (detailsUrl)</label>
+                        <input type="text" id="btn2-url" value="https://oldnavy.gap.com/Asset_Archive/AllBrands/promoAPI/promo_lookup_details.html?promoId=1158161">
+                    </div>
+                </div>
+
+                <div class="actions">
+                    <button id="generate-btn" class="btn execute-btn">Generate Template HTML</button>
+                </div>
+            </div>
+
+            <div class="panel output-panel">
+                <div class="panel-header">
+                    <h2>2. Output HTML</h2>
+                    <button id="copy-btn" class="btn outline-btn">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: middle; margin-right: 6px;"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                        Copy to Clipboard
+                    </button>
+                </div>
+                <textarea id="output-html" readonly placeholder="Click 'Generate Template HTML' to see the result..."></textarea>
+            </div>
+
+            <div class="panel preview-panel">
+                <div class="panel-header">
+                    <h2>3. Preview</h2>
+                </div>
+                <div class="iframe-container" style="width: 100%; height: 100%; min-height: 520px; border: 1px solid var(--panel-border); border-radius: 8px; overflow: hidden; background: #fff;">
+                    <iframe id="preview-iframe" title="Template Preview" style="width: 100%; height: 100%; border: none;"></iframe>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
